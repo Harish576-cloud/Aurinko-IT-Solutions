@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurinko IT Solutions Private Limited | Autonomous Data Architecture Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sunrise: {
+              50: '#FFF7ED',
+              100: '#FFEDD5',
+              500: '#F97316',
+              600: '#EA580C',
+              700: '#C2410C',
+            },
+            slatebrand: {
+              50: '#F8FAFC',
+              100: '#F1F5F9',
+              200: '#E2E8F0',
+              500: '#64748B',
+              700: '#334155',
+              800: '#1E293B',
+              900: '#0F172A',
+            },
+            pearl: '#FBFBF9',
+            halfwhite: '#F4F4F1',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .tech-grid {
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .sunrise-glow {
+      background: radial-gradient(circle at 75% 30%, rgba(249, 115, 22, 0.14), transparent 55%);
+    }
+    input[type="range"] {
+      accent-color: #EA580C;
+    }
+  </style>
+</head>
+<body class="bg-pearl text-slatebrand-900 antialiased selection:bg-sunrise-500 selection:text-white">
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-50 bg-pearl/95 backdrop-blur-md border-b border-slatebrand-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- Minimal Scalable Logo: A + Sunrise + Tech Lines -->
+        <a href="#" class="flex items-center gap-3 group">
+        <svg class="w-11 h-11 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Minimal Rising Sun Arc -->
+         <path d="M13 23C13 16.9249 17.9249 12 24 12C30.0751 12 35 16.9249 35 23" stroke="#F97316" stroke-width="2.5" stroke-linecap="round"/>
+  
+      <!-- Clean Tech Rays / Circuit Nodes -->
+      <line x1="24" y1="5" x2="24" y2="8.5" stroke="#F97316" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M11 10L13.5 12.5" stroke="#F97316" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M37 10L34.5 12.5" stroke="#F97316" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="9.5" cy="8.5" r="1.5" fill="#F97316"/>
+      <circle cx="38.5" cy="8.5" r="1.5" fill="#F97316"/>
+
+      <!-- Horizon Baseline -->
+      <line x1="6" y1="23" x2="42" y2="23" stroke="#334155" stroke-width="2.5" stroke-linecap="round"/>
+
+       <!-- Geometric 'A' Peak Rising Through the Sun -->
+       <path d="M13 41L24 15.5L35 41" stroke="#0F172A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+       <!-- Internal Circuit Crossbar of 'A' -->
+       <path d="M17.5 32.5H27.5" stroke="#F97316" stroke-width="2.5" stroke-linecap="round"/>
+       <circle cx="29" cy="32.5" r="2" fill="#F97316"/>
+      </svg>
+          <div>
+            <span class="font-display font-bold text-xl tracking-tight text-slatebrand-900 block leading-none">AURINKO</span>
+            <span class="text-[11px] font-semibold tracking-[0.2em] text-slatebrand-500 uppercase mt-1 block">IT Solutions</span>
+          </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slatebrand-700">
+          <a href="#platform" class="hover:text-sunrise-600 transition-colors">Platform</a>
+          <a href="#capabilities" class="hover:text-sunrise-600 transition-colors">Capabilities</a>
+          <a href="#architecture" class="hover:text-sunrise-600 transition-colors">Architecture</a>
+          <a href="#roi" class="hover:text-sunrise-600 transition-colors">ROI Calculator</a>
+          <a href="#about" class="hover:text-sunrise-600 transition-colors">Company</a>
+        </nav>
+
+        <!-- Desktop CTA + Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-slatebrand-900 hover:bg-sunrise-600 rounded-lg transition-all shadow-sm">
+            Request Demo
+          </a>
+          <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-slatebrand-200 text-slatebrand-700 hover:bg-halfwhite">
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-pearl border-t border-slatebrand-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="#platform" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slatebrand-700 hover:bg-halfwhite hover:text-sunrise-600">Platform</a>
+      <a href="#capabilities" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slatebrand-700 hover:bg-halfwhite hover:text-sunrise-600">Capabilities</a>
+      <a href="#architecture" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slatebrand-700 hover:bg-halfwhite hover:text-sunrise-600">Architecture</a>
+      <a href="#roi" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slatebrand-700 hover:bg-halfwhite hover:text-sunrise-600">ROI Calculator</a>
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slatebrand-700 hover:bg-halfwhite hover:text-sunrise-600">Company</a>
+      <div class="pt-2">
+        <a href="#contact" class="mobile-nav-link block text-center w-full px-5 py-3 text-sm font-semibold text-white bg-sunrise-600 hover:bg-sunrise-700 rounded-lg">
+          Request Demo
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden tech-grid sunrise-glow pt-20 pb-28 lg:pt-28 lg:pb-36 border-b border-slatebrand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-8">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-halfwhite border border-slatebrand-200 text-xs font-semibold text-slatebrand-700">
+            <span class="w-2 h-2 rounded-full bg-sunrise-500 animate-pulse"></span>
+            Next-Gen Enterprise Data Engineering
+          </div>
+
+          <div class="space-y-4">
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-slatebrand-900 leading-[1.1]">
+              Autonomous Data <span class="text-transparent bg-clip-text bg-gradient-to-r from-sunrise-600 to-sunrise-500">Architecture</span> Platform
+            </h1>
+            <p class="font-display text-xl sm:text-2xl font-semibold text-slatebrand-700">
+              Adapting the future.
+            </p>
+          </div>
+
+          <p class="text-base sm:text-lg text-slatebrand-500 max-w-2xl leading-relaxed">
+            Aurinko IT Solutions builds intelligent, self-healing data infrastructure from India for global enterprises—automating AI data modelling, lineage governance, and multi-cloud pipelines at scale.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#contact" class="px-7 py-3.5 rounded-lg bg-sunrise-600 hover:bg-sunrise-700 text-white font-semibold text-sm shadow-md shadow-sunrise-500/20 transition-all">
+              Schedule Architecture Walkthrough
+            </a>
+            <a href="#platform" class="px-7 py-3.5 rounded-lg bg-pearl hover:bg-halfwhite text-slatebrand-800 border border-slatebrand-200 font-semibold text-sm transition-all">
+              Explore Platform
+            </a>
+          </div>
+
+          <!-- Trust Metrics -->
+          <div class="grid grid-cols-3 gap-6 pt-8 border-t border-slatebrand-200/80 max-w-lg">
+            <div>
+              <p class="font-display font-bold text-2xl text-slatebrand-900">10x</p>
+              <p class="text-xs text-slatebrand-500 mt-0.5">Faster Schema Deployment</p>
+            </div>
+            <div>
+              <p class="font-display font-bold text-2xl text-slatebrand-900">99.99%</p>
+              <p class="text-xs text-slatebrand-500 mt-0.5">Pipeline Reliability</p>
+            </div>
+            <div>
+              <p class="font-display font-bold text-2xl text-slatebrand-900">Zero-Touch</p>
+              <p class="text-xs text-slatebrand-500 mt-0.5">AI Data Modelling</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Architectural Visual -->
+        <div class="lg:col-span-5">
+          <div class="bg-pearl border border-slatebrand-200 rounded-2xl p-6 shadow-xl shadow-slatebrand-900/5 relative">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-slatebrand-100">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-sunrise-500"></span>
+                <span class="text-xs font-semibold text-slatebrand-700 uppercase tracking-wider">Autonomous Blueprint Engine</span>
+              </div>
+              <span class="text-[11px] font-mono bg-sunrise-50 text-sunrise-700 px-2.5 py-0.5 rounded font-medium">ACTIVE</span>
+            </div>
+
+            <div class="space-y-4">
+              <div class="p-4 rounded-xl bg-halfwhite border border-slatebrand-200/80 flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-semibold text-sunrise-600 uppercase">01. Ingestion Layer</p>
+                  <p class="text-sm font-bold text-slatebrand-900 mt-0.5">Multi-Source Telemetry & ERP Sync</p>
+                </div>
+                <span class="text-xs font-mono text-slatebrand-500">Auto-Schema</span>
+              </div>
+
+              <div class="flex justify-center">
+                <div class="h-6 w-0.5 bg-gradient-to-b from-sunrise-500 to-slatebrand-300"></div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slatebrand-900 text-white shadow-md flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-semibold text-sunrise-500 uppercase">02. AI Core Engine</p>
+                  <p class="text-sm font-bold mt-0.5">Semantic Data Modelling & Drift Repair</p>
+                </div>
+                <span class="text-xs font-mono bg-slatebrand-800 text-sunrise-100 px-2 py-1 rounded">v4.2 AI</span>
+              </div>
+
+              <div class="flex justify-center">
+                <div class="h-6 w-0.5 bg-gradient-to-b from-slatebrand-300 to-sunrise-500"></div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-halfwhite border border-slatebrand-200/80 flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-semibold text-sunrise-600 uppercase">03. Enterprise Mesh</p>
+                  <p class="text-sm font-bold text-slatebrand-900 mt-0.5">Governed Warehouse & LLM-Ready APIs</p>
+                </div>
+                <span class="text-xs font-mono text-slatebrand-500">Sub-second</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Platform Explorer (#platform) -->
+  <section id="platform" class="py-24 bg-pearl border-b border-slatebrand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-sunrise-600">The Aurinko Platform</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-slatebrand-900 mt-2">
+          Declarative Control Plane for Modern Data Teams
+        </h2>
+        <p class="text-slatebrand-500 mt-4 text-base leading-relaxed">
+          Switch across core platform modules to inspect how Aurinko automates schema synthesis, drift resolution, and governance policies.
+        </p>
+      </div>
+
+      <!-- Module Tabs -->
+      <div class="flex flex-wrap gap-3 mb-8" role="tablist">
+        <button onclick="switchPlatformTab('modelling')" id="tab-modelling" class="platform-tab px-5 py-2.5 rounded-lg text-sm font-semibold bg-slatebrand-900 text-white transition-all">
+          1. AI Data Modelling
+        </button>
+        <button onclick="switchPlatformTab('automation')" id="tab-automation" class="platform-tab px-5 py-2.5 rounded-lg text-sm font-semibold bg-halfwhite text-slatebrand-700 border border-slatebrand-200 hover:border-sunrise-500 transition-all">
+          2. Pipeline Automation
+        </button>
+        <button onclick="switchPlatformTab('governance')" id="tab-governance" class="platform-tab px-5 py-2.5 rounded-lg text-sm font-semibold bg-halfwhite text-slatebrand-700 border border-slatebrand-200 hover:border-sunrise-500 transition-all">
+          3. Autonomous Governance
+        </button>
+      </div>
+
+      <!-- Tab Panels -->
+      <div class="bg-halfwhite border border-slatebrand-200 rounded-2xl p-6 sm:p-10">
+        <!-- Panel 1: Modelling -->
+        <div id="panel-modelling" class="platform-panel grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="inline-block text-xs font-mono font-semibold text-sunrise-700 bg-sunrise-100 px-3 py-1 rounded-full">SEMANTIC SYNTHESIS</span>
+            <h3 class="font-display font-bold text-2xl text-slatebrand-900">Automated Dimensional & Data Vault Modelling</h3>
+            <p class="text-sm sm:text-base text-slatebrand-700 leading-relaxed">
+              Aurinko scans raw OLTP databases, SaaS APIs, and event streams to infer primary/foreign keys, business entities, and slowly changing dimensions (SCD Type 2) automatically.
+            </p>
+            <ul class="space-y-2.5 text-sm text-slatebrand-700 pt-2">
+              <li class="flex items-center gap-2.5"><span class="text-sunrise-600 font-bold">•</span> Zero-downtime schema evolution when upstream columns change</li>
+              <li class="flex items-center gap-2.5"><span class="text-sunrise-600 font-bold">•</span> Auto-generated dbt, Spark SQL, and Snowflake DDL artifacts</li>
+              <li class="flex items-center gap-2.5"><span class="text-sunrise-600 font-bold">•</span> Built-in semantic knowledge graph for enterprise AI agents</li>
+            </ul>
+          </div>
+          <div class="lg:col-span-6 bg-slatebrand-900 text-slatebrand-100 rounded-xl p-5 font-mono text-xs overflow-x-auto shadow-inner">
+            <div class="flex items-center justify-between text-slatebrand-500 pb-3 mb-3 border-b border-slatebrand-800">
+              <span>aurinko-blueprint.yaml</span>
+              <span class="text-sunrise-500">Auto-Generated</span>
+            </div>
+<pre class="leading-relaxed text-slatebrand-200"><span class="text-sunrise-500">domain:</span> enterprise_revenue_mesh
+<span class="text-sunrise-500">autonomous_mode:</span> self_healing
+<span class="text-sunrise-500">entities:</span>
+  - <span class="text-sunrise-500">name:</span> dim_customer_360
+    <span class="text-sunrise-500">strategy:</span> scd_type_2
+    <span class="text-sunrise-500">drift_policy:</span> auto_merge_compatible
+    <span class="text-sunrise-500">pii_classification:</span> [email, phone, tax_id]
+<span class="text-sunrise-500">targets:</span> [snowflake_prod, databricks_lakehouse]</pre>
+          </div>
+        </div>
+
+        <!-- Panel 2: Automation -->
+        <div id="panel-automation" class="platform-panel hidden grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="inline-block text-xs font-mono font-semibold text-sunrise-700 bg-sunrise-100 px-3 py-1 rounded-full">SELF-HEALING ORCHESTRATION</span>
+            <h3 class="font-display font-bold text-2xl text-slatebrand-900">Declarative Multi-Cloud Pipeline Execution</h3>
+            <p class="text-sm sm:text-base text-slatebrand-700 leading-relaxed">
+              Define data freshness SLAs instead of maintaining brittle DAGs. Aurinko dynamically provisions compute, optimizes partition pruning, and retries transient failures automatically.
+            </p>
+            <ul class="space-y-2.5 text-sm text-slatebrand-700 pt-2">
+              <li class="flex items-center gap-2.5"><span class="text-sunrise-600 font-bold">•</span> Unified batch + real-time CDC streaming engine</li>
+              <li class="flex items-center gap-2.5"><span class="text-sunrise-600 font-bold">•</span> FinOps-aware workload scheduling cuts warehouse compute by up to 38%</li>
+              <li class="flex items-center gap-2.5"><span class="text-sunrise-600 font-bold">•</span> GitOps native CI/CD with automated sandbox previews</li>
+            </ul>
+          </div>
+          <div class="lg:col-span-6 bg-slatebrand-900 text-slatebrand-100 rounded-xl p-5 font-mono text-xs overflow-x-auto shadow-inner">
+            <div class="flex items-center justify-between text-slatebrand-500 pb-3 mb-3 border-b border-slatebrand-800">
+              <span>execution-telemetry.log</span>
+              <span class="text-emerald-400">SLA: 99.99% MET</span>
+            </div>
+<pre class="leading-relaxed text-slatebrand-200">[09:14:02] <span class="text-sunrise-500">DETECT</span> Upstream schema change on `orders_v2` (+2 cols)
+[09:14:03] <span class="text-sunrise-500">MODEL </span> Inferred type `DECIMAL(18,2)` for `net_margin`
+[09:14:04] <span class="text-sunrise-500">DEPLOY</span> Applied zero-downtime migration to Snowflake
+[09:14:05] <span class="text-emerald-400">VERIFY</span> Downstream BI & Vector Indexes synced (1.4s)</pre>
+          </div>
+        </div>
+
+        <!-- Panel 3: Governance -->
+        <div id="panel-governance" class="platform-panel hidden grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="inline-block text-xs font-mono font-semibold text-sunrise-700 bg-sunrise-100 px-3 py-1 rounded-full">ZERO-TRUST LINEAGE</span>
+            <h3 class="font-display font-bold text-2xl text-slatebrand-900">End-to-End Column Lineage & Policy Enforcement</h3>
+            <p class="text-sm sm:text-base text-slatebrand-700 leading-relaxed">
+              Every transformation is tracked down to the column level. Automatically tag sensitive attributes and enforce dynamic masking across SQL, BI tools, and LLM retrieval pipelines.
+            </p>
+            <ul class="space-y-2.5 text-sm text-slatebrand-700 pt-2">
+              <li class="flex items-center gap-2.5"><span class="text-sunrise-600 font-bold">•</span> Compliance presets for DPDP Act, GDPR, HIPAA, and SOC 2</li>
+              <li class="flex items-center gap-2.5"><span class="text-sunrise-600 font-bold">•</span> Instant blast-radius impact analysis before schema changes</li>
+              <li class="flex items-center gap-2.5"><span class="text-sunrise-600 font-bold">•</span> Automated data quality assertions and anomaly quarantine</li>
+            </ul>
+          </div>
+          <div class="lg:col-span-6 bg-slatebrand-900 text-slatebrand-100 rounded-xl p-5 font-mono text-xs overflow-x-auto shadow-inner">
+            <div class="flex items-center justify-between text-slatebrand-500 pb-3 mb-3 border-b border-slatebrand-800">
+              <span>governance-policy.json</span>
+              <span class="text-sunrise-500">ENFORCED</span>
+            </div>
+<pre class="leading-relaxed text-slatebrand-200">{
+  <span class="text-sunrise-500">"policy"</span>: "global_pii_guard",
+  <span class="text-sunrise-500">"auto_tag"</span>: ["AADHAAR", "PAN", "SSN", "IBAN"],
+  <span class="text-sunrise-500">"masking_rule"</span>: "sha256_salted_for_non_admin",
+  <span class="text-sunrise-500">"llm_rag_access"</span>: "anonymized_semantic_view_only"
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Pillars (Half White Section) -->
+  <section id="capabilities" class="py-24 bg-halfwhite border-b border-slatebrand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-16">
+        <span class="text-xs font-bold uppercase tracking-widest text-sunrise-600">Platform Capabilities</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-slatebrand-900 mt-2">
+          Built for Complex Enterprise Scale
+        </h2>
+        <p class="text-slatebrand-500 mt-4 text-base leading-relaxed">
+          Eliminate brittle ETL scripts and manual schema maintenance with declarative, AI-driven data architecture.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="bg-pearl p-8 rounded-2xl border border-slatebrand-200/90 hover:border-sunrise-500/50 transition-all shadow-sm">
+          <div class="w-12 h-12 rounded-xl bg-sunrise-50 border border-sunrise-100 flex items-center justify-center text-sunrise-600 mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slatebrand-900">Data Architecture Automation</h3>
+          <p class="text-sm text-slatebrand-500 mt-3 leading-relaxed">
+            Automatically generate, version, and deploy cloud-native data warehouses, lakehouses, and streaming pipelines from business metadata.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-pearl p-8 rounded-2xl border border-slatebrand-200/90 hover:border-sunrise-500/50 transition-all shadow-sm">
+          <div class="w-12 h-12 rounded-xl bg-sunrise-50 border border-sunrise-100 flex items-center justify-center text-sunrise-600 mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slatebrand-900">AI Data Modelling</h3>
+          <p class="text-sm text-slatebrand-500 mt-3 leading-relaxed">
+            Infer entity relationships, normalize dimensional schemas, and adapt continuously to upstream schema drift without breaking downstream analytics.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-pearl p-8 rounded-2xl border border-slatebrand-200/90 hover:border-sunrise-500/50 transition-all shadow-sm">
+          <div class="w-12 h-12 rounded-xl bg-sunrise-50 border border-sunrise-100 flex items-center justify-center text-sunrise-600 mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slatebrand-900">Enterprise Data Platform</h3>
+          <p class="text-sm text-slatebrand-500 mt-3 leading-relaxed">
+            Unified governance, end-to-end column lineage, role-based access control, and FinOps cost optimization across AWS, Azure, and GCP.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reference Architecture & Ecosystem Integrations (#architecture) -->
+  <section id="architecture" class="py-24 bg-pearl border-b border-slatebrand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-widest text-sunrise-600">Reference Architecture</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-slatebrand-900 mt-2">
+          End-to-End Autonomous Data Lifecycle
+        </h2>
+        <p class="text-slatebrand-500 mt-4 text-base leading-relaxed">
+          Plug Aurinko into your existing cloud stack in minutes—orchestrating data from raw operational sources to AI-ready consumption layers.
+        </p>
+      </div>
+
+      <!-- 4-Stage Horizontal Architecture Pipeline -->
+      <div class="grid md:grid-cols-4 gap-6 mb-14">
+        <div class="bg-halfwhite border border-slatebrand-200 rounded-2xl p-6 relative">
+          <span class="text-xs font-mono font-bold text-sunrise-600">STAGE 01</span>
+          <h3 class="font-display font-bold text-lg text-slatebrand-900 mt-1">Connect & Ingest</h3>
+          <p class="text-xs text-slatebrand-500 mt-2 leading-relaxed">
+            150+ native connectors for PostgreSQL, Oracle, SAP, Salesforce, Kafka, and REST/GraphQL streams with automated CDC capture.
+          </p>
+        </div>
+
+        <div class="bg-halfwhite border border-slatebrand-200 rounded-2xl p-6 relative">
+          <span class="text-xs font-mono font-bold text-sunrise-600">STAGE 02</span>
+          <h3 class="font-display font-bold text-lg text-slatebrand-900 mt-1">AI Schema Synthesis</h3>
+          <p class="text-xs text-slatebrand-500 mt-2 leading-relaxed">
+            Autonomous entity resolution, medallion zone structuring (Bronze → Silver → Gold), and self-healing drift adaptation.
+          </p>
+        </div>
+
+        <div class="bg-halfwhite border border-slatebrand-200 rounded-2xl p-6 relative">
+          <span class="text-xs font-mono font-bold text-sunrise-600">STAGE 03</span>
+          <h3 class="font-display font-bold text-lg text-slatebrand-900 mt-1">Govern & Observe</h3>
+          <p class="text-xs text-slatebrand-500 mt-2 leading-relaxed">
+            Continuous anomaly detection, automated PII redaction, SLA alerting, and full column-level lineage graphs.
+          </p>
+        </div>
+
+        <div class="bg-slatebrand-900 text-white rounded-2xl p-6 shadow-md">
+          <span class="text-xs font-mono font-bold text-sunrise-500">STAGE 04</span>
+          <h3 class="font-display font-bold text-lg mt-1">AI & BI Consumption</h3>
+          <p class="text-xs text-slatebrand-200 mt-2 leading-relaxed">
+            Serve governed datasets to Power BI, Tableau, feature stores, and enterprise RAG/agentic AI endpoints with sub-second latency.
+          </p>
+        </div>
+      </div>
+
+      <!-- Ecosystem Strip -->
+      <div class="bg-halfwhite border border-slatebrand-200 rounded-2xl p-6 sm:p-8">
+        <p class="text-center text-xs font-semibold uppercase tracking-widest text-slatebrand-500 mb-6">
+          Seamless Native Support Across Modern Cloud & Data Stacks
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 text-center">
+          <div class="py-3 px-2 rounded-lg bg-pearl border border-slatebrand-200 text-xs font-bold text-slatebrand-700">AWS</div>
+          <div class="py-3 px-2 rounded-lg bg-pearl border border-slatebrand-200 text-xs font-bold text-slatebrand-700">Microsoft Azure</div>
+          <div class="py-3 px-2 rounded-lg bg-pearl border border-slatebrand-200 text-xs font-bold text-slatebrand-700">Google Cloud</div>
+          <div class="py-3 px-2 rounded-lg bg-pearl border border-slatebrand-200 text-xs font-bold text-slatebrand-700">Snowflake</div>
+          <div class="py-3 px-2 rounded-lg bg-pearl border border-slatebrand-200 text-xs font-bold text-slatebrand-700">Databricks</div>
+          <div class="py-3 px-2 rounded-lg bg-pearl border border-slatebrand-200 text-xs font-bold text-slatebrand-700">Apache Kafka</div>
+          <div class="py-3 px-2 rounded-lg bg-pearl border border-slatebrand-200 text-xs font-bold text-slatebrand-700">Kubernetes</div>
+          <div class="py-3 px-2 rounded-lg bg-pearl border border-slatebrand-200 text-xs font-bold text-slatebrand-700">Terraform</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive ROI & Architecture Impact Calculator (#roi) -->
+  <section id="roi" class="py-24 bg-halfwhite border-b border-slatebrand-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-sunrise-600">Impact Estimator</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slatebrand-900">
+            Calculate Your Data Engineering Acceleration
+          </h2>
+          <p class="text-slatebrand-500 text-sm sm:text-base leading-relaxed">
+            Adjust your team size and active data sources to estimate annual engineering hours reclaimed and cloud compute savings with Aurinko.
+          </p>
+
+          <div class="space-y-6 bg-pearl p-6 sm:p-8 rounded-2xl border border-slatebrand-200">
+            <div>
+              <div class="flex justify-between text-sm font-semibold mb-2">
+                <label for="engineersRange" class="text-slatebrand-700">Data Engineers on Team</label>
+                <span id="engineersVal" class="text-sunrise-600 font-mono">12 Engineers</span>
+              </div>
+              <input id="engineersRange" type="range" min="2" max="100" value="12" class="w-full cursor-pointer" oninput="updateROI()" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-semibold mb-2">
+                <label for="sourcesRange" class="text-slatebrand-700">Enterprise Data Sources / Pipelines</label>
+                <span id="sourcesVal" class="text-sunrise-600 font-mono">45 Pipelines</span>
+              </div>
+              <input id="sourcesRange" type="range" min="5" max="300" value="45" class="w-full cursor-pointer" oninput="updateROI()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="bg-slatebrand-900 text-white rounded-3xl p-8 sm:p-10 shadow-xl space-y-8">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-wider text-sunrise-500">Projected Annual Impact</span>
+              <h3 class="font-display font-bold text-2xl mt-1">Autonomous Efficiency Gains</h3>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-6">
+              <div class="p-5 rounded-2xl bg-slatebrand-800/90 border border-slatebrand-700">
+                <p class="text-xs text-slatebrand-200">Engineering Hours Saved / Yr</p>
+                <p id="hoursSaved" class="font-display font-extrabold text-3xl text-sunrise-500 mt-1">8,640 hrs</p>
+                <p class="text-[11px] text-slatebrand-400 mt-1">Eliminating manual ETL & schema fixes</p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-slatebrand-800/90 border border-slatebrand-700">
+                <p class="text-xs text-slatebrand-200">Faster Model Delivery</p>
+                <p id="deliverySpeed" class="font-display font-extrabold text-3xl text-white mt-1">82%</p>
+                <p class="text-[11px] text-slatebrand-400 mt-1">Reduction in time-to-production</p>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slatebrand-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p class="text-xs text-slatebrand-300">Ready for a tailored TCO benchmark?</p>
+              <a href="#contact" class="inline-flex justify-center px-5 py-2.5 rounded-lg bg-sunrise-600 hover:bg-sunrise-500 text-white text-xs font-semibold transition-all">
+                Get Custom Assessment →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Mission Section (Pearl White) -->
+  <section id="about" class="py-24 bg-pearl border-b border-slatebrand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-14 items-center">
+        <div class="space-y-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-sunrise-600">About Aurinko</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-slatebrand-900 leading-tight">
+            Engineering Globally Scalable Data Products from India
+          </h2>
+          <p class="text-slatebrand-700 leading-relaxed">
+            <strong>Aurinko IT Solutions Private Limited</strong> is a deep-tech software company focused on building next-generation enterprise data architecture automation platforms.
+          </p>
+          <p class="text-slatebrand-500 leading-relaxed">
+            Our mission is to empower organizations worldwide to trust, govern, and operationalize their data at scale—turning static repositories into living, autonomous digital architectures ready for enterprise AI.
+          </p>
+          <div class="pt-2 flex items-center gap-4">
+            <div class="h-1 w-12 bg-sunrise-500 rounded"></div>
+            <span class="font-display font-semibold text-slatebrand-900">Adapting the future.</span>
+          </div>
+        </div>
+
+        <div class="bg-halfwhite border border-slatebrand-200 rounded-2xl p-8 sm:p-10 space-y-6">
+          <h3 class="font-display font-bold text-xl text-slatebrand-900">Why Enterprise Leaders Choose Aurinko</h3>
+          <ul class="space-y-4 text-sm text-slatebrand-700">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-sunrise-500 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span><strong>Cloud-Agnostic Execution:</strong> Seamless deployment across hybrid and multi-cloud ecosystems without vendor lock-in.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-sunrise-500 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span><strong>Compliance by Design:</strong> Automated PII masking, audit trails, and regulatory governance built into every pipeline.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-sunrise-500 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+              <span><strong>AI & GenAI Ready:</strong> Structured semantic layers engineered specifically for enterprise RAG and agentic workflows.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Demo CTA Section -->
+  <section id="contact" class="py-24 bg-halfwhite">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-pearl border border-slatebrand-200 rounded-3xl p-8 sm:p-12 shadow-lg">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-sunrise-600">Get Started</span>
+          <h2 class="font-display font-bold text-3xl text-slatebrand-900 mt-2">
+            Modernize Your Data Architecture
+          </h2>
+          <p class="text-slatebrand-500 mt-3 text-sm sm:text-base">
+            Connect with our architecture team to schedule a live product walkthrough tailored to your enterprise stack.
+          </p>
+        </div>
+
+        <form id="demoForm" class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label for="fullName" class="block text-xs font-semibold text-slatebrand-700 uppercase mb-1.5">Full Name</label>
+            <input id="fullName" type="text" required placeholder="Enter your name" class="w-full px-4 py-3 rounded-lg bg-halfwhite border border-slatebrand-200 text-sm focus:outline-none focus:border-sunrise-500" />
+          </div>
+          <div>
+            <label for="workEmail" class="block text-xs font-semibold text-slatebrand-700 uppercase mb-1.5">Work Email</label>
+            <input id="workEmail" type="email" required placeholder="name@company.com" class="w-full px-4 py-3 rounded-lg bg-halfwhite border border-slatebrand-200 text-sm focus:outline-none focus:border-sunrise-500" />
+          </div>
+          <div>
+            <label for="organization" class="block text-xs font-semibold text-slatebrand-700 uppercase mb-1.5">Organization</label>
+            <input id="organization" type="text" required placeholder="Company name" class="w-full px-4 py-3 rounded-lg bg-halfwhite border border-slatebrand-200 text-sm focus:outline-none focus:border-sunrise-500" />
+          </div>
+          <div>
+            <label for="primaryFocus" class="block text-xs font-semibold text-slatebrand-700 uppercase mb-1.5">Primary Focus</label>
+            <select id="primaryFocus" class="w-full px-4 py-3 rounded-lg bg-halfwhite border border-slatebrand-200 text-sm focus:outline-none focus:border-sunrise-500">
+              <option>Data Architecture Automation</option>
+              <option>AI Data Modelling</option>
+              <option>Enterprise Data Platform</option>
+              <option>Multi-Cloud Modernization</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="projectNotes" class="block text-xs font-semibold text-slatebrand-700 uppercase mb-1.5">Current Cloud / Data Stack (Optional)</label>
+            <textarea id="projectNotes" rows="3" placeholder="e.g., AWS, Snowflake, PostgreSQL, migrating legacy ETL..." class="w-full px-4 py-3 rounded-lg bg-halfwhite border border-slatebrand-200 text-sm focus:outline-none focus:border-sunrise-500"></textarea>
+          </div>
+          <div class="sm:col-span-2 pt-2">
+            <button type="submit" class="w-full py-3.5 rounded-lg bg-sunrise-600 hover:bg-sunrise-700 text-white font-semibold text-sm transition-all shadow-md shadow-sunrise-500/20">
+              Request Enterprise Demo
+            </button>
+          </div>
+        </form>
+
+        <!-- Inline Confirmation Banner -->
+        <div id="formSuccess" class="hidden mt-6 p-4 rounded-xl bg-sunrise-50 border border-sunrise-500/40 text-center">
+          <p class="text-sm font-semibold text-slatebrand-900">Architecture Walkthrough Requested</p>
+          <p class="text-xs text-slatebrand-700 mt-1">Thank you! An Aurinko Solutions Architect will reach out to your work email within one business day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slatebrand-900 text-slatebrand-200 py-14 border-t border-slatebrand-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8 pb-10 border-b border-slatebrand-800">
+        <div class="md:col-span-2 space-y-3">
+          <p class="font-display font-bold text-white text-lg">Aurinko IT Solutions Private Limited</p>
+          <p class="text-xs text-sunrise-500 font-semibold">Adapting the future.</p>
+          <p class="text-xs text-slatebrand-400 max-w-md leading-relaxed">
+            Autonomous Data Architecture Platform engineered in India for global enterprises. Automating data modelling, cloud pipelines, and AI governance.
+          </p>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-white mb-3">Platform</p>
+          <ul class="space-y-2 text-xs text-slatebrand-400">
+            <li><a href="#platform" class="hover:text-sunrise-500 transition-colors">AI Data Modelling</a></li>
+            <li><a href="#capabilities" class="hover:text-sunrise-500 transition-colors">Architecture Automation</a></li>
+            <li><a href="#architecture" class="hover:text-sunrise-500 transition-colors">Cloud Integrations</a></li>
+            <li><a href="#roi" class="hover:text-sunrise-500 transition-colors">ROI Estimator</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-white mb-3">Company</p>
+          <ul class="space-y-2 text-xs text-slatebrand-400">
+            <li><a href="#about" class="hover:text-sunrise-500 transition-colors">About Aurinko</a></li>
+            <li><a href="#contact" class="hover:text-sunrise-500 transition-colors">Request Demo</a></li>
+            <li><a href="#contact" class="hover:text-sunrise-500 transition-colors">Enterprise Security</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slatebrand-500">
+        <p>© 2026 Aurinko IT Solutions Private Limited. All rights reserved.</p>
+        <p>Built in India • Serving Global Enterprises</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden');
+      menuIconClose.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // Platform Tab Switcher
+    function switchPlatformTab(tabKey) {
+      document.querySelectorAll('.platform-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      document.getElementById('panel-' + tabKey).classList.remove('hidden');
+
+      document.querySelectorAll('.platform-tab').forEach(btn => {
+        btn.classList.remove('bg-slatebrand-900', 'text-white');
+        btn.classList.add('bg-halfwhite', 'text-slatebrand-700', 'border', 'border-slatebrand-200');
+      });
+
+      const activeBtn = document.getElementById('tab-' + tabKey);
+      activeBtn.classList.remove('bg-halfwhite', 'text-slatebrand-700', 'border', 'border-slatebrand-200');
+      activeBtn.classList.add('bg-slatebrand-900', 'text-white');
+    }
+
+    // ROI Calculator
+    function updateROI() {
+      const engineers = parseInt(document.getElementById('engineersRange').value, 10);
+      const sources = parseInt(document.getElementById('sourcesRange').value, 10);
+
+      document.getElementById('engineersVal').textContent = engineers + (engineers === 1 ? ' Engineer' : ' Engineers');
+      document.getElementById('sourcesVal').textContent = sources + ' Pipelines';
+
+      const annualHours = (engineers * 600) + (sources * 32);
+      const speedGain = Math.min(92, Math.round(70 + (sources / 300) * 20));
+
+      document.getElementById('hoursSaved').textContent = annualHours.toLocaleString() + ' hrs';
+      document.getElementById('deliverySpeed').textContent = speedGain + '%';
+    }
+
+    // Demo Form Submission
+    document.getElementById('demoForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('formSuccess').classList.remove('hidden');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
